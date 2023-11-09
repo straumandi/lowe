@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+
+# IDE / Editors
+.vscode/
+*.sublime-project
+*.sublime-workspace
+*.pycharm/
+*.idea/
+
+# System
+.DS_Store
+Thumbs.db
+
+# Testing
+*.pytest_cache/
