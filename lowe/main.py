@@ -1,7 +1,5 @@
 # LOWE: Local Organizer and Workspace Enhancer
 # main.py
-import os
-
 # TODO: write modules
 # Import necessary modules from your package
 from lowe import *
@@ -40,7 +38,7 @@ def main():
     elif choice == "3":
         # Find duplicate files
         print("Finding duplicate files...")
-        # duplicate_operations.find_duplicate_files("source_dir")
+        duplicate_operations.main()
     elif choice == "4":
         # Organize files
         print("Organizing files...")
