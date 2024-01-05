@@ -1,16 +1,59 @@
 # LOWE: Local Organizer and Workspace Enhancer
 # main.py
-
-#TODO: write modules
+# TODO: write modules
 # Import necessary modules from your package
-# from lowe import file_operations, archive_operations, duplicate_operations, custom_organization
+from lowe import *
+
 
 def main():
     """
     The main entry point of the LOWE script.
     """
     print("Welcome to LOWE: Local Organizer and Workspace Enhancer")
-    print("LOWE execution completed suzcessfully!")
+    print("Please select an option:")
+    print("1. Sort files")
+    print("2. Archive files")
+    print("3. Find duplicate files")
+    print("4. Organize files")
+    print("5. Exit")
+
+    # Get the user's choice
+    choice = input("Choice: ")
+
+    # Execute the user's choice
+    if choice == "1":
+        print("Please implement this choice in main()")
+        # custom_starting_directory = input("please enter starting directory: ")
+        # file_type = input("please enter file type: ")
+        # directory = input("please enter target directory (starts from specified  starting directory): ")
+        # print("Sorting files...")
+        # file_operations.move_files(file_type, directory, custom_starting_directory)
+        # Sort files
+    elif choice == "2":
+        # Archive files
+        source_dir = input("please enter source directory: ")
+        destination_dir = input("please enter destination directory: ")
+        print("Archiving files...")
+        archive_operations.archive_old_files(source_dir, destination_dir)
+        # archive_operations.archive_files("source_dir", "destination_dir")
+    elif choice == "3":
+        # Find duplicate files
+        print("Please implement this choice in main()")
+        # print("Finding duplicate files...")
+        # duplicate_operations.main()
+    elif choice == "4":
+        # Organize files
+        print("Organizing files...")
+        # custom_organization.organize_files("source_dir", "destination_dir")
+    elif choice == "5":
+        # Exit
+        print("Exiting...")
+        exit()
+    else:
+        # Invalid choice
+        print("Invalid choice. Please try again.")
+        main()
+
 
 if __name__ == "__main__":
     # Execute the main function when the script is run
