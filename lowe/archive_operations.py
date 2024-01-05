@@ -42,5 +42,33 @@ def archive_old_files(source_dir, archive_dir, days_threshold):
                 # Optionally, remove the original file or folder after archiving
                 shutil.rmtree(source_path) if os.path.isdir(source_path) else os.remove(source_path)
 
-# def archive_files_by_type(source_dir, archive_dir, file_type):
-#     ...
+def archive_files_by_type(source_dir, archive_dir, file_type, days_threshold):
+    """
+    Archive files of a specific type from the source directory to the archive directory.
+    """
+    current_date = datetime.now()
+
+    for filename in os.listdir(source_dir):
+        source_path = os.path.join(source_dir, filename)
+
+        if os.path.isfile(source_path) and filename.endswith(f".{file_type}"):
+            # Get the modification time of the file
+            modification_time = os.path.getmtime(source_path)
+            modification_date = datetime.fromtimestamp(modification_time)
+
+            # Calculate the difference in days
+            days_difference = (current_date - modification_date).days
+
+            # Archive files older than the specified threshold
+            if days_difference > days_threshold:
+                archive_subdir = os.path.join(archive_dir, modification_date.strftime("%Y-%m-%d"))
+
+                # Create the archive subdirectory if it doesn't exist
+                if not os.path.exists(archive_subdir):
+                    os.makedirs(archive_subdir)
+
+                # Create a zip archive with the file
+                shutil.make_archive(os.path.join(archive_subdir, filename), 'zip', source_dir, filename)
+
+                # Optionally, remove the original file after archiving
+                os.remove(source_path)

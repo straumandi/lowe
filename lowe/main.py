@@ -35,8 +35,15 @@ def main():
             source_dir = input("please enter source directory: ")
             destination_dir = input("please enter destination directory: ")
             days_threshold = int(input("Please enter the maximum age (in days) of files/folders you want to keep: "))
-            print("Archiving files...")
-            archive_operations.archive_old_files(source_dir, destination_dir, days_threshold)
+
+            # Option to archive by file type
+            file_type_choice = input("Do you want to archive files of a specific type? (yes/no): ").lower()
+            if file_type_choice == "yes":
+                file_type = input("Please enter the file type to archive (e.g., txt, pdf): ")
+                archive_operations.archive_files_by_type(source_dir, destination_dir, file_type, days_threshold)
+            else:
+                archive_operations.archive_old_files(source_dir, destination_dir, days_threshold)
+
             print("Archiving successful!")
         except Exception as e:
             print(f"Error during archiving: {e}")
