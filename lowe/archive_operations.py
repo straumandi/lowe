@@ -4,33 +4,43 @@
 # archive_operations.py
 # Author: Andreas Armanious
 # Date: 9th of November 2023
-# Last modification: 9th of November 2023
+# Last modification: 5th of January 2024
 
 import os
 import shutil
-import datetime
+from datetime import datetime
 
-def archive_old_files(source_dir, archive_dir):
+
+def archive_old_files(source_dir, archive_dir, days_threshold):
     """
-    Archive older files from the source directory to the archive directory.
+    Archive older files and folders from the source directory to the archive directory.
     """
+    current_date = datetime.now()
+
     for filename in os.listdir(source_dir):
         source_path = os.path.join(source_dir, filename)
-        if os.path.isfile(source_path):
+
+        if os.path.isfile(source_path) or os.path.isdir(source_path):
             # Get the modification time of the file
             modification_time = os.path.getmtime(source_path)
-            modification_date = datetime.datetime.fromtimestamp(modification_time).strftime("%Y-%m-%d")
+            modification_date = datetime.fromtimestamp(modification_time)
 
-            # Archive files modified more than 30 days ago
-            if (datetime.datetime.now() - datetime.datetime.fromtimestamp(modification_time)).days > 30:
-                archive_subdir = os.path.join(archive_dir, modification_date)
+            # Calculate the difference in days
+            days_difference = (current_date - modification_date).days
+
+            # Archive files and folders older than the specified threshold
+            if days_difference > days_threshold:
+                archive_subdir = os.path.join(archive_dir, modification_date.strftime("%d.%m.%Y"))
 
                 # Create the archive subdirectory if it doesn't exist
                 if not os.path.exists(archive_subdir):
                     os.makedirs(archive_subdir)
 
-                # Move the file to the archive subdirectory
-                shutil.move(source_path, os.path.join(archive_subdir, filename))
+                # Create a zip archive with the file or folder
+                shutil.make_archive(os.path.join(archive_subdir, filename), 'zip', source_dir, filename)
 
+                # Optionally, remove the original file or folder after archiving
+                shutil.rmtree(source_path) if os.path.isdir(source_path) else os.remove(source_path)
 
-# Additional functions related to archiving operations can be added here
+# def archive_files_by_type(source_dir, archive_dir, file_type):
+#     ...

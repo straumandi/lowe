@@ -31,11 +31,15 @@ def main():
         # Sort files
     elif choice == "2":
         # Archive files
-        source_dir = input("please enter source directory: ")
-        destination_dir = input("please enter destination directory: ")
-        print("Archiving files...")
-        archive_operations.archive_old_files(source_dir, destination_dir)
-        # archive_operations.archive_files("source_dir", "destination_dir")
+        try:
+            source_dir = input("please enter source directory: ")
+            destination_dir = input("please enter destination directory: ")
+            days_threshold = int(input("Please enter the maximum age (in days) of files/folders you want to keep: "))
+            print("Archiving files...")
+            archive_operations.archive_old_files(source_dir, destination_dir, days_threshold)
+            print("Archiving successful!")
+        except Exception as e:
+            print(f"Error during archiving: {e}")
     elif choice == "3":
         # Find duplicate files
         print("Please implement this choice in main()")
