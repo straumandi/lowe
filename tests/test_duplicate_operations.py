@@ -50,7 +50,9 @@ class TestDuplicateOperations(unittest.TestCase):
         # Test that the oldest file is preserved as the original
         duplicates = find_duplicates(self.test_dir)
         for dup, orig in duplicates:
-            self.assertTrue(os.path.getctime(orig) < os.path.getctime(dup))
+            origctime = os.path.getctime(orig)
+            dupctime = os.path.getctime(dup)
+            self.assertTrue(origctime < dupctime)
 
 
 if __name__ == '__main__':
