@@ -22,23 +22,36 @@ def main():
 
     # Execute the user's choice
     if choice == "1":
-        custom_starting_directory = input("please enter starting directory: ")
-        file_type = input("please enter file type: ")
-        directory = input("please enter target directory (starts from specified  starting directory): ")
-        print("Sorting files...")
-        file_operations.move_files(file_type, directory, custom_starting_directory)
+        print("Please implement this choice in main()")
+        # custom_starting_directory = input("please enter starting directory: ")
+        # file_type = input("please enter file type: ")
+        # directory = input("please enter target directory (starts from specified  starting directory): ")
+        # print("Sorting files...")
+        # file_operations.move_files(file_type, directory, custom_starting_directory)
         # Sort files
     elif choice == "2":
         # Archive files
-        source_dir = input("please enter source directory: ")
-        destination_dir = input("please enter destination directory: ")
-        print("Archiving files...")
-        archive_operations.archive_old_files(source_dir, destination_dir)
-        # archive_operations.archive_files("source_dir", "destination_dir")
+        try:
+            source_dir = input("please enter source directory: ")
+            destination_dir = input("please enter destination directory: ")
+            days_threshold = int(input("Please enter the maximum age (in days) of files/folders you want to keep: "))
+
+            # Option to archive by file type
+            file_type_choice = input("Do you want to archive files of a specific type? (yes/no): ").lower()
+            if file_type_choice == "yes":
+                file_type = input("Please enter the file type to archive (e.g., txt, pdf): ")
+                archive_operations.archive_files_by_type(source_dir, destination_dir, file_type, days_threshold)
+            else:
+                archive_operations.archive_old_files(source_dir, destination_dir, days_threshold)
+
+            print("Archiving successful!")
+        except Exception as e:
+            print(f"Error during archiving: {e}")
     elif choice == "3":
         # Find duplicate files
-        print("Finding duplicate files...")
-        duplicate_operations.main()
+        print("Please implement this choice in main()")
+        # print("Finding duplicate files...")
+        # duplicate_operations.main()
     elif choice == "4":
         # Organize files
         print("Organizing files...")
