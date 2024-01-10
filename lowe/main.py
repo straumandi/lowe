@@ -54,8 +54,24 @@ def main():
         # duplicate_operations.main()
     elif choice == "4":
         # Organize files
+        # Option to organize files by type, music, document, or image resolution
+        organize_choice = input("Do you want to organize files by type, music, document, or image resolution? "
+                                "(type/music/doc/res): ").lower()
+        source_dir = input("Please enter the source directory: ")
         print("Organizing files...")
-        # custom_organization.organize_files("source_dir", "destination_dir")
+
+        if organize_choice == "type":
+            custom_organization.organize_by_type(source_dir)
+        elif organize_choice == "music":
+            custom_organization.organize_music(source_dir)
+        elif organize_choice == "doc":
+            custom_organization.organize_documents(source_dir)
+        elif organize_choice == "res":
+            custom_organization.organize_images(source_dir)
+        else:
+            print("Invalid choice for organization. Please try again.")
+
+        print("Organization successful!")
     elif choice == "5":
         # Exit
         print("Exiting...")
