@@ -49,9 +49,7 @@ def main():
             print(f"Error during archiving: {e}")
     elif choice == "3":
         # Find duplicate files
-        print("Please implement this choice in main()")
-        # print("Finding duplicate files...")
-        # duplicate_operations.main()
+        duplicate_operations.main()
     elif choice == "4":
         # Organize files
         # Option to organize files by type, music, document, or image resolution
