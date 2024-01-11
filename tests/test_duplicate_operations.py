@@ -1,4 +1,5 @@
 import hashlib
+import time
 import unittest
 import os
 import tempfile
@@ -23,6 +24,7 @@ class TestDuplicateOperations(unittest.TestCase):
         for filename, content in self.file_content.items():
             with open(os.path.join(self.test_dir, filename), 'w') as f:
                 f.write(content)
+            time.sleep(0.01)
 
         # Ensure file2.txt is older than file1.txt
         os.utime(os.path.join(self.test_dir, "file2.txt"), (1, 1))
@@ -36,6 +38,7 @@ class TestDuplicateOperations(unittest.TestCase):
         for filename, content in self.file_content.items():
             filepath = os.path.join(self.test_dir, filename)
             self.assertEqual(file_hash(filepath), hashlib.sha1(content.encode()).hexdigest())
+        time.sleep(0.01)
 
     def test_find_duplicates(self):
         # Test that find_duplicates function identifies duplicates and non-duplicates correctly
@@ -45,6 +48,7 @@ class TestDuplicateOperations(unittest.TestCase):
             (os.path.join(self.test_dir, "file2.txt"), os.path.join(self.test_dir, "file1.txt"))
         ]
         self.assertTrue(any(pair in duplicates for pair in expected_pairs))
+        time.sleep(0.01)
 
     def test_oldest_file_preservation(self):
         # Test that the oldest file is preserved as the original
@@ -53,7 +57,7 @@ class TestDuplicateOperations(unittest.TestCase):
             origctime = os.path.getctime(orig)
             dupctime = os.path.getctime(dup)
             self.assertTrue(origctime < dupctime)
-
+        time.sleep(0.01)
 
 if __name__ == '__main__':
     unittest.main()
