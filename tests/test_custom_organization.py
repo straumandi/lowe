@@ -1,3 +1,12 @@
+#!/usr/bin/env python3
+
+# LOWE: Local Organizer and Workspace Enhancer
+# File: custom_organization.py
+# Author: Andreas Armanious, Benedikt Schmatz
+# Date: 9th of November 2023
+# Last modification: 11th of January 2024
+
+
 import unittest
 import tempfile
 from mutagen.id3 import ID3, TPE1, TALB
