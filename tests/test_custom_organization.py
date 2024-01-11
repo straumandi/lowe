@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 # LOWE: Local Organizer and Workspace Enhancer
-# File: custom_organization.py
+# File: test_custom_organization.py
 # Author: Andreas Armanious, Benedikt Schmatz
 # Date: 9th of November 2023
 # Last modification: 11th of January 2024
