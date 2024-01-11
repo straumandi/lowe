@@ -13,41 +13,6 @@ from PIL import Image
 from mutagen.easyid3 import EasyID3
 from mutagen.mp3 import MP3
 
-def organize_by_type(source_dir):
-    """
-      Organize files in the source directory by moving them into subdirectories based on their file types.
-
-      This function categorizes files such as PDFs, images, text files, and music files into specific directories.
-      Files with unknown or unsupported types are placed in the 'other_files' directory.
-
-      :param source_dir: The path to the source directory containing unorganized files.
-    """
-    type_directories = {
-        '.pdf': 'pdf_files',
-        '.jpg': 'image_files',
-        '.jpeg': 'image_files',
-        '.gif': 'image_files',
-        '.png': 'image_files',
-        '.svg': 'image_files',
-        '.tiff': 'image_files',
-        '.txt': 'text_files',
-        '.mp3': 'music_files',
-        '.wav': 'music_files'
-    }
-
-    for filename in os.listdir(source_dir):
-        source_path = os.path.join(source_dir, filename)
-        if os.path.isfile(source_path):
-            file_extension = os.path.splitext(filename)[1].lower()
-            destination_dir = type_directories.get(file_extension, 'other_files')
-
-            type_dir = os.path.join(source_dir, destination_dir)
-            if not os.path.exists(type_dir):
-                os.makedirs(type_dir)
-
-            destination_path = os.path.join(type_dir, filename)
-            move(source_path, destination_path)
-
 
 def get_image_resolution(image_path):
     """
@@ -80,6 +45,7 @@ def organize_images(source_dir):
             except Exception as e:
                 print(f"Error organizing image {filename}: {e}")
 
+
 def organize_music(source_dir):
     """
     Organize music files into subdirectories based on artist and album.
@@ -97,8 +63,10 @@ def organize_music(source_dir):
                 if not os.path.exists(album_dir):
                     os.makedirs(album_dir)
                 shutil.move(source_path, os.path.join(album_dir, filename))
+                print(f"Moved {filename} to {album_dir}")
             except Exception as e:
                 print(f"Error organizing music {filename}: {e}")
+
 
 def get_music_metadata(music_path):
     """
@@ -113,6 +81,7 @@ def get_music_metadata(music_path):
         print(f"Error getting metadata for music {music_path}: {e}")
         return "unknown_artist", "unknown_album"
 
+
 def organize_documents(source_dir):
     """
     Organize document files into subdirectories based on file type.
@@ -120,22 +89,18 @@ def organize_documents(source_dir):
     document_extensions = ['.pdf', '.docx', '.xlsx', '.pptx']
     for filename in os.listdir(source_dir):
         source_path = os.path.join(source_dir, filename)
-        if os.path.isfile(source_path) and any(filename.lower().endswith(ext) for ext in document_extensions):
-            document_type = get_document_type(filename)
-            type_dir = os.path.join(source_dir, document_type)
-            if not os.path.exists(type_dir):
-                os.makedirs(type_dir)
-            shutil.move(source_path, os.path.join(type_dir, filename))
+        document_type = get_document_type(filename)
+        type_dir = os.path.join(source_dir, document_type)
+        if not os.path.exists(type_dir):
+            os.makedirs(type_dir)
+        shutil.move(source_path, os.path.join(type_dir, filename))
+        print(f"Moved {filename} to {type_dir}")
+
 
 def get_document_type(document_filename):
     """
     Get document type from filename.
     """
-    document_extension = os.path.splitext(document_filename)[1].lower()
-    document_types = {
-        '.pdf': 'pdf_files',
-        '.docx': 'docx_files',
-        '.xlsx': 'xlsx_files',
-        '.pptx': 'pptx_files'
-    }
-    return document_types.get(document_extension, 'other_files')
+    # Extract the file extension and remove the leading dot
+    document_extension = os.path.splitext(document_filename)[1].lower()[1:]
+    return document_extension + '_files'
