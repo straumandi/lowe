@@ -4,13 +4,13 @@
 # __init__.py
 # Author: Andreas Armanious
 # Date: 9th of November 2023
-# Last modification: 9th of November 2023
+# Last modification: 15th of January 2024
 
 # This file is required to treat the directory as a Python package.
 
 
 # Import modules from the package to make them accessible when the package is imported
-from . import file_operations
+from . import encryption
 from . import archive_operations
 from . import duplicate_operations
 from . import custom_organization
