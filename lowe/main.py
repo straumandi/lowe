@@ -2,7 +2,6 @@
 # main.py
 # Import necessary modules from your package
 import os
-import platform
 from lowe import *
 
 
@@ -17,8 +16,10 @@ def try_decrypt(encrypted_data_path, loaded_key):
     except PermissionError:
         print(f"Permission denied. Make sure the script has read access to the file.")
 
+
 def run_powershell_command(command):
     os.system(f"start powershell -Command \"{command}\"")
+
 
 def main():
     """
@@ -33,7 +34,7 @@ def main():
     print("2. Archive files")
     print("3. Find duplicate files")
     print("4. Organize files")
-    print("5. Encrypt/Decrypt data")
+    print("5. Encrypt/Decrypt data or generate key")
     print("6. Exit")
 
     # Get the user's choice
@@ -84,44 +85,40 @@ def main():
             print("Invalid choice for organization. Please try again.")
 
         print("Organization successful!")
+
     elif choice == "5":
         # Encrypt/Decrypt data
-        data_choice = input("Do you want to encrypt or decrypt data? (encrypt/decrypt): ").lower()
+        data_choice = input("Do you want to encrypt, decrypt data, or generate a key? (encrypt/decrypt/key): ").lower()
 
-        if data_choice == "encrypt":
-            data_to_encrypt = input("Enter the data (file or folder path) to encrypt: ")
+        if data_choice == "key":
+            # Generate and save a new key
             key = encryption.generate_key()
-            encryption.save_key_to_file(key)
-            encrypted_data = encryption.encrypt_data(data_to_encrypt, key)
-            print(f"Encrypted data: {encrypted_data}")
-        elif data_choice == "decrypt":
-            encrypted_data_path = input("Enter the path to the file containing the encrypted data: ")
-            print(f"Provided file path: {encrypted_data_path}")
+            key_file_path = input("Enter the path to save the key file (including filename): ")
+            encryption.save_key_to_file(key, key_file_path)
+            print(f"Key saved successfully at {key_file_path}")
 
-            # Load the encryption key
-            loaded_key = encryption.load_key_from_file()
+        elif data_choice in ["encrypt", "decrypt"]:
+            # Common steps for both encrypt and decrypt
+            key_file_path = input("Enter the path to the key file: ")
+            key = encryption.load_key_from_file(key_file_path)
+            if not key:
+                print("Failed to load key.")
+                return  # Exiting the function early if key loading fails
 
-            # Attempt to read and decrypt data
-            try_decrypt(encrypted_data_path, loaded_key)
+            if data_choice == "encrypt":
+                # Encrypt a file
+                file_to_process = input("Enter the path to the file to encrypt: ")
+                output_path = input("Enter the path to save the encrypted file: ")
+                encryption.encrypt_file(file_to_process, key, output_path)
+                print(f"File encrypted successfully. Encrypted file saved at {output_path}")
 
-            # If permission error, prompt the user to give access
-            try:
-                with open(encrypted_data_path, 'rb') as test_file:
-                    pass  # Just trying to open the file to trigger a permission error if needed
-            except PermissionError:
-                if platform.system() == "Windows":
-                    grant_access = input(
-                        "Permission denied. Do you want to give the script access to this file? (yes/no): ").lower()
-                    if grant_access == "yes":
-                        run_powershell_command(f"Start-Process '{encrypted_data_path}' -Verb RunAs")
-                        print("Please grant access and run the script again.")
-                    else:
-                        print("Access not granted. Exiting...")
-                        exit()
-                else:
-                    print("Permission denied. Make sure the script has read access to the file.")
-            except Exception as e:
-                print(f"Error during decryption: {e}")
+            elif data_choice == "decrypt":
+                # Decrypt a file
+                file_to_process = input("Enter the path to the encrypted file: ")
+                output_path = input("Enter the path to save the decrypted file: ")
+                encryption.decrypt_file(file_to_process, key, output_path)
+                print(f"File decrypted successfully. Decrypted file saved at {output_path}")
+
         else:
             print("Invalid choice for data encryption/decryption. Please try again.")
 

@@ -104,3 +104,27 @@ def get_document_type(document_filename):
     # Extract the file extension and remove the leading dot
     document_extension = os.path.splitext(document_filename)[1].lower()[1:]
     return document_extension + '_files'
+
+
+def organize_by_type(source_dir):
+    """
+    Organize files in the source directory into subdirectories based on their file extensions.
+    """
+    for filename in os.listdir(source_dir):
+        source_path = os.path.join(source_dir, filename)
+
+        # Check if it's a file and not a directory
+        if os.path.isfile(source_path):
+            # Extract the file extension and remove the leading dot
+            file_extension = os.path.splitext(filename)[1].lower()[1:]
+
+            # Create a directory name based on the file extension
+            extension_dir = os.path.join(source_dir, file_extension + '_files')
+
+            # Create the directory if it doesn't exist
+            if not os.path.exists(extension_dir):
+                os.makedirs(extension_dir)
+
+            # Move the file to the corresponding directory
+            shutil.move(source_path, os.path.join(extension_dir, filename))
+            print(f"Moved {filename} to {extension_dir}")
