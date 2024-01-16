@@ -8,7 +8,6 @@
 import unittest
 import tempfile
 import shutil
-import os
 from lowe.encryption import *
 
 
@@ -48,12 +47,19 @@ class TestEncryption(unittest.TestCase):
         key = generate_key()
         file_name = "test_file.txt"
         self.create_dummy_file(file_name, b"Dummy file content for encryption test")
-        file_path = os.path.join(self.test_dir, file_name)
-        encrypted_file_path = os.path.join(self.test_dir, "encrypted_" + file_name)
-        decrypted_file_path = os.path.join(self.test_dir, "decrypted_" + file_name)
+        original_file_path = os.path.join(self.test_dir, file_name)
+        encrypted_file_path = original_file_path + ".encrypted"
 
-        encrypt_file(file_path, key, encrypted_file_path)
-        decrypt_file(encrypted_file_path, key, decrypted_file_path)
+        # Test encryption
+        encrypt_file(original_file_path, key)
+        self.assertTrue(os.path.isfile(encrypted_file_path))
+        self.assertFalse(os.path.isfile(original_file_path))
+
+        # Test decryption
+        decrypt_file(encrypted_file_path, key)
+        decrypted_file_path = original_file_path
+        self.assertTrue(os.path.isfile(decrypted_file_path))
+        self.assertFalse(os.path.isfile(encrypted_file_path))
 
         with open(decrypted_file_path, 'rb') as f:
             decrypted_content = f.read()
