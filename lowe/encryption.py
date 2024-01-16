@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import os
 
 # LOWE: Local Organizer and Workspace Enhancer
 # encryption.py
@@ -31,6 +32,7 @@ def save_key_to_file(encryption_key: bytes, filename: str = "encryption_key.key"
     try:
         with open(filename, "wb") as key_file:
             key_file.write(encryption_key)
+            print(f"Key saved successfully at {filename}")
     except IOError as e:
         print(f"Error saving key to file: {e}")
 
@@ -93,15 +95,15 @@ def decrypt_data(encrypted: bytes, decryption_key: bytes) -> Optional[bytes]:
         return None
 
 
-def encrypt_file(file_path: str, encryption_key: bytes, output_path: str) -> None:
+def encrypt_file(file_path: str, encryption_key: bytes) -> None:
     """
     Encrypt a file.
 
     Args:
         file_path (str): Path to the file to be encrypted.
         encryption_key (bytes): The encryption key.
-        output_path (str): Path to save the encrypted file.
     """
+    output_path = f"{file_path}.encrypted"
     try:
         with open(file_path, 'rb') as file:
             data = file.read()
@@ -109,21 +111,28 @@ def encrypt_file(file_path: str, encryption_key: bytes, output_path: str) -> Non
         if encrypted is not None:
             with open(output_path, 'wb') as encrypted_file:
                 encrypted_file.write(encrypted)
+            os.remove(file_path)
+            print(f"File encrypted successfully. Encrypted file saved at {os.path.abspath(output_path)}")
         else:
             print("Failed to encrypt data.")
     except Exception as e:
         print(f"Error during file encryption: {e}")
 
 
-def decrypt_file(file_path: str, decryption_key: bytes, output_path: str) -> None:
+def decrypt_file(file_path: str, decryption_key: bytes) -> None:
     """
     Decrypt a file.
 
     Args:
         file_path (str): Path to the file to be decrypted.
         decryption_key (bytes): The decryption key.
-        output_path (str): Path to save the decrypted file.
     """
+    if file_path.endswith('.encrypted'):
+        output_path = file_path.rsplit('.encrypted', 1)[0]
+    else:
+        print("The file does not appear to be encrypted.")
+        return
+
     try:
         with open(file_path, 'rb') as encrypted_file:
             encrypted = encrypted_file.read()
@@ -131,6 +140,8 @@ def decrypt_file(file_path: str, decryption_key: bytes, output_path: str) -> Non
         if decrypted is not None:
             with open(output_path, 'wb') as file:
                 file.write(decrypted)
+            os.remove(file_path)
+            print(f"File decrypted successfully. Decrypted file saved at {os.path.abspath(output_path)}")
         else:
             print("Failed to decrypt data.")
     except Exception as e:

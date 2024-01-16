@@ -95,29 +95,21 @@ def main():
             key = encryption.generate_key()
             key_file_path = input("Enter the path to save the key file (including filename): ")
             encryption.save_key_to_file(key, key_file_path)
-            print(f"Key saved successfully at {key_file_path}")
 
         elif data_choice in ["encrypt", "decrypt"]:
-            # Common steps for both encrypt and decrypt
             key_file_path = input("Enter the path to the key file: ")
             key = encryption.load_key_from_file(key_file_path)
             if not key:
                 print("Failed to load key.")
-                return  # Exiting the function early if key loading fails
+                return
 
             if data_choice == "encrypt":
-                # Encrypt a file
                 file_to_process = input("Enter the path to the file to encrypt: ")
-                output_path = input("Enter the path to save the encrypted file: ")
-                encryption.encrypt_file(file_to_process, key, output_path)
-                print(f"File encrypted successfully. Encrypted file saved at {output_path}")
+                encryption.encrypt_file(file_to_process, key)
 
             elif data_choice == "decrypt":
-                # Decrypt a file
                 file_to_process = input("Enter the path to the encrypted file: ")
-                output_path = input("Enter the path to save the decrypted file: ")
-                encryption.decrypt_file(file_to_process, key, output_path)
-                print(f"File decrypted successfully. Decrypted file saved at {output_path}")
+                encryption.decrypt_file(file_to_process, key)
 
         else:
             print("Invalid choice for data encryption/decryption. Please try again.")
