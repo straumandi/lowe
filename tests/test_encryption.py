@@ -3,13 +3,14 @@
 # File: test_encryption.py
 # Author: Andreas Armanious, Benedikt Schmatz
 # Date: 15th of January 2024
-# Last modification: 15th of January 2024
+# Last modification: 16th of January 2024
 
 import unittest
 import tempfile
 import shutil
 import os
 from lowe.encryption import *
+
 
 class TestEncryption(unittest.TestCase):
 
@@ -57,6 +58,7 @@ class TestEncryption(unittest.TestCase):
         with open(decrypted_file_path, 'rb') as f:
             decrypted_content = f.read()
         self.assertEqual(decrypted_content, b"Dummy file content for encryption test")
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -3,8 +3,8 @@
 # LOWE: Local Organizer and Workspace Enhancer
 # encryption.py
 # Author: Andreas Armanious
-# Date: 15th of January 2024
-# Last modification: 9th of November 2023
+# Date: 16th of January 2024
+# Last modification: 16th of January 2024
 
 from cryptography.fernet import Fernet
 from typing import Optional
