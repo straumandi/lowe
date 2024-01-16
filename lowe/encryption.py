@@ -146,3 +146,32 @@ def decrypt_file(file_path: str, decryption_key: bytes) -> None:
             print("Failed to decrypt data.")
     except Exception as e:
         print(f"Error during file decryption: {e}")
+
+
+def main():
+    data_choice = input("Do you want to encrypt, decrypt data, or generate a key? (encrypt/decrypt/key): ").lower()
+
+    if data_choice == "key":
+        # Generate and save a new key
+        key = generate_key()
+        key_file_path = input("Enter the path to save the key file (including filename): ")
+        save_key_to_file(key, key_file_path)
+
+    elif data_choice in ["encrypt", "decrypt"]:
+        key_file_path = input("Enter the path to the key file: ")
+        key = load_key_from_file(key_file_path)
+        if not key:
+            print("Failed to load key.")
+            return
+
+        if data_choice == "encrypt":
+            file_to_process = input("Enter the path to the file to encrypt: ")
+            encrypt_file(file_to_process, key)
+
+        elif data_choice == "decrypt":
+            file_to_process = input("Enter the path to the encrypted file: ")
+            decrypt_file(file_to_process, key)
+
+    else:
+        print("Invalid choice for data encryption/decryption. Please try again.")
+        main()

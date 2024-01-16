@@ -128,3 +128,21 @@ def organize_by_type(source_dir):
             # Move the file to the corresponding directory
             shutil.move(source_path, os.path.join(extension_dir, filename))
             print(f"Moved {filename} to {extension_dir}")
+
+
+def main():
+    organize_choice = input("Do you want to organize files by type, music, document, or image resolution? "
+                            "(type/music/doc/res): ").lower()
+    source_dir = input("Please enter the source directory: ")
+    print("Organizing files...")
+
+    if organize_choice == "type":
+        organize_by_type(source_dir)
+    elif organize_choice == "music":
+        organize_music(source_dir)
+    elif organize_choice == "doc":
+        organize_documents(source_dir)
+    elif organize_choice == "res":
+        organize_images(source_dir)
+    else:
+        print("Invalid choice for organization. Please try again.")
