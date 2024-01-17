@@ -72,3 +72,22 @@ def archive_files_by_type(source_dir, archive_dir, file_type, days_threshold):
 
                 # Optionally, remove the original file after archiving
                 os.remove(source_path)
+
+
+def main():
+    try:
+        source_dir = input("Please enter source directory: ")
+        destination_dir = input("Please enter destination directory: ")
+        days_threshold = int(input("Please enter the maximum age (in days) of files/folders you want to keep: "))
+
+        # Option to archive by file type
+        file_type_choice = input("Do you want to archive files of a specific type? (yes/no): ").lower()
+        if file_type_choice == "yes":
+            file_type = input("Please enter the file type to archive (e.g., txt, pdf): ")
+            archive_files_by_type(source_dir, destination_dir, file_type, days_threshold)
+        else:
+            archive_old_files(source_dir, destination_dir, days_threshold)
+
+        print("Archiving successful!")
+    except Exception as e:
+        print(f"Error during archiving: {e}")
