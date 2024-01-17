@@ -42,6 +42,7 @@ def archive_old_files(source_dir, archive_dir, days_threshold):
                 # Optionally, remove the original file or folder after archiving
                 shutil.rmtree(source_path) if os.path.isdir(source_path) else os.remove(source_path)
 
+
 def archive_files_by_type(source_dir, archive_dir, file_type, days_threshold):
     """
     Archive files of a specific type from the source directory to the archive directory.
@@ -91,3 +92,7 @@ def main():
         print("Archiving successful!")
     except Exception as e:
         print(f"Error during archiving: {e}")
+
+
+if __name__ == "__main__":
+    main()

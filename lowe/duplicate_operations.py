@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 # LOWE: Local Organizer and Workspace Enhancer
-# File: duplicate_operations.py
+# File: duplicate_operations.md.py
 # Author: Andreas Armanious, Benedikt Schmatz
 # Date: 9th of November 2023
 # Last modification: 16th of January 2024

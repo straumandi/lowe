@@ -175,3 +175,6 @@ def main():
     else:
         print("Invalid choice for data encryption/decryption. Please try again.")
         main()
+
+if __name__ == "__main__":
+    main()
