@@ -39,6 +39,11 @@ python custom_organization.py
    python custom_organization.py
    # Choose the 'music' option and enter `music_folder`.
    ```
+3. Organizing Document Files by Type in `document_folder`:
+   ```bash
+   python custom_organization.py
+   # Choose the 'doc' option and enter `document_folder`.
+   ```
 
 ## Troubleshooting
 - Ensure all dependencies are installed (`Pillow`, `mutagen`).

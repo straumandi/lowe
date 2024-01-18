@@ -7,7 +7,7 @@ This script is designed to identify and manage duplicate files within a specifie
 1. **Duplicate File Detection**: Identifies duplicate files in a given directory by comparing file content using SHA-1 hashing.
 2. **Handling Duplicates**: Offers the option to replace duplicates with symbolic links to the original file, conserving storage space.
 3. **Support for Various File Types**: Capable of handling different file types.
-4. **Cross-Platform Compatibility**: Includes specific functionality for creating symbolic links on Windows.
+4. **Cross-Platform Compatibility**: Designed to smoothly handle symbolic link creation on Windows, while remaining fully functional on Unix-based systems.
 5. **Interactive User Input**: Users interactively provide the directory for duplicate checking.
 
 ## Requirements

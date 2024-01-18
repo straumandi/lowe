@@ -42,6 +42,6 @@ python archive_operations.py
    ```
 
 ## Troubleshooting
-- Ensure the source and destination directories exist and are correctly entered.
+- Ensure the source directory exists and is correctly entered. (destination will be created if it does not exist)
 - Check Python version compatibility (Python 3.x required).
 - For any unhandled exceptions, please refer to the error message printed on the console.

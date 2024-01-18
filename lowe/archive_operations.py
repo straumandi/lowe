@@ -79,6 +79,11 @@ def main():
     try:
         source_dir = input("Please enter source directory: ")
         destination_dir = input("Please enter destination directory: ")
+
+        # Create the destination directory if it doesn't exist
+        if not os.path.exists(destination_dir):
+            os.makedirs(destination_dir)
+
         days_threshold = int(input("Please enter the maximum age (in days) of files/folders you want to keep: "))
 
         # Option to archive by file type

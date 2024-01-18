@@ -13,9 +13,9 @@ The LOWE project, authored by Andreas Armanious and Benedikt Schmatz, is a compr
 ## Requirements
 - Python 3.x
 - Libraries: `os`, `shutil`, `datetime`, `hashlib`, `PIL`, `mutagen`, `cryptography`
-- For library installation, use:
+- For the correct library installation, use:
   ```bash
-  pip install Pillow mutagen cryptography
+  pip install -r requirements.txt
   ```
 
 ## Installation

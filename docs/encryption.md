@@ -1,7 +1,7 @@
 # encryption.py
 
 ## Introduction
-This is a script dedicated to data encryption and decryption. It provides functionality for secure handling of sensitive information. The script uses the cryptography library to perform encryption and decryption operations, offering both file and data level security.
+This is a script dedicated to data encryption and decryption. It provides functionality for secure handling of sensitive information. The script uses the `cryptography` library to perform encryption and decryption operations, offering both file and data level security.
 
 ## Features
 1. **Key Generation**: Generates a unique encryption key using Fernet symmetric encryption.
@@ -32,17 +32,17 @@ python encryption.py
 1. Generating a new encryption key:
    ```bash
    python encryption.py
-   # Choose 'key' and follow the prompts to save the key.
+   # Choose 'key' and follow the prompts to save the key in your preferred destination.
    ```
 2. Encrypting a file:
    ```bash
    python encryption.py
-   # Choose 'encrypt', provide the path to the key file and the file to encrypt.
+   # Choose 'encrypt', provide the path to your created key file and the file to encrypt.
    ```
 3. Decrypting a file:
    ```bash
    python encryption.py
-   # Choose 'decrypt', provide the path to the key file and the encrypted file.
+   # Choose 'decrypt', provide the path to your created key file and the encrypted file.
    ```
 
 ## Troubleshooting
