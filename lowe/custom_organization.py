@@ -146,3 +146,7 @@ def main():
         organize_images(source_dir)
     else:
         print("Invalid choice for organization. Please try again.")
+
+
+if __name__ == "__main__":
+    main()
